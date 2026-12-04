@@ -75,3 +75,26 @@ window.addEventListener('load', function () {
   }
   requestAnimationFrame(frame);
 })();
+
+// Gallery：images/discord/images.json に並んだ画像を表示（新しい順）
+(function () {
+  var list = document.querySelector('.gallery');
+  if (!list) return;
+  var DIR = 'images/discord/';
+  fetch(DIR + 'images.json', { cache: 'no-cache' })
+    .then(function (res) { return res.ok ? res.json() : []; })
+    .then(function (files) {
+      if (!Array.isArray(files) || !files.length) return;
+      list.innerHTML = '';
+      files.slice().reverse().forEach(function (file) {
+        var li = document.createElement('li');
+        var img = document.createElement('img');
+        img.src = DIR + encodeURIComponent(file);
+        img.alt = '';
+        img.loading = 'lazy';
+        li.appendChild(img);
+        list.appendChild(li);
+      });
+    })
+    .catch(function () {});
+})();
